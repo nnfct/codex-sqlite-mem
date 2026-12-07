@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 import tempfile
 import threading
+from types import SimpleNamespace
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
@@ -125,6 +126,32 @@ class StoreTests(unittest.TestCase):
             self.assertEqual(self.sync()["unreadable"], 1)
         self.assertEqual(len(list(store.search(self.db, "search me", 1))), 1)
         self.assertEqual(self.sync()["messages_added"], 1)
+
+    def test_unsigned_volume_and_128_bit_file_ids_survive_incremental_sync(self):
+        self.log.write_bytes(message("first"))
+        ids = {"st_dev": 2**64 - 2, "st_ino": 2**110 + 1}
+        stat_path, stat_handle = Path.stat, os.fstat
+
+        def wide(info):
+            return SimpleNamespace(st_mode=info.st_mode, st_mtime_ns=info.st_mtime_ns,
+                                   st_size=info.st_size, **ids)
+
+        def file_stat(path, *args, **kwargs):
+            info = stat_path(path, *args, **kwargs)
+            return wide(info) if path.name == self.log.name else info
+
+        with patch.object(Path, "stat", file_stat), patch("os.fstat", side_effect=lambda fd: wide(stat_handle(fd))):
+            self.assertEqual(self.sync()["messages_added"], 1)
+            self.assertEqual(self.sync()["files_changed"], 0)
+            with self.log.open("ab") as stream:
+                stream.write(message("second"))
+            self.assertEqual(self.sync()["messages_added"], 1)
+            ids["st_ino"] += 1
+            self.assertEqual(self.sync()["files_changed"], 1)
+            ids["st_dev"] += 1
+            self.assertEqual(self.sync()["files_changed"], 1)
+            self.assertEqual(self.sync()["files_changed"], 0)
+            self.assertEqual(len(list(store.search(self.db, "second", 2))), 1)
 
     def test_legacy_migration_keeps_ids_and_binds_source(self):
         first = message("do not renumber")

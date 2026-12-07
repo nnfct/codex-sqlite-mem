@@ -62,6 +62,12 @@ def open_db(path: Path) -> sqlite3.Connection:
     return db
 
 
+def _file_identity(value):
+    # Windows volume and file IDs can use unsigned 64 or 128 bits. The prefix
+    # keeps SQLite's INTEGER affinity from rounding a large decimal to REAL.
+    return value if -(2**63) <= value < 2**63 else f"fs:{value:x}"
+
+
 def validate_root(db: sqlite3.Connection, root: Path) -> bool:
     """Check a saved source binding even when the directory is offline."""
     root = Path(root).expanduser().resolve()
@@ -84,7 +90,7 @@ def _bind_root(db, root):
             old = db.execute("SELECT path, inode FROM files").fetchall()
             if old and not any(
                 (root / f["path"]).is_file()
-                and (root / f["path"]).stat().st_ino == f["inode"] for f in old
+                and _file_identity((root / f["path"]).stat().st_ino) == f["inode"] for f in old
             ):
                 raise ValueError("This legacy index belongs to a different sessions directory")
         db.execute("INSERT INTO metadata VALUES ('sessions', ?)", (str(root),))
@@ -169,7 +175,8 @@ def _unchanged(saved, stat_result):
     return saved is not None and (
         saved["device"], saved["inode"], saved["size"], saved["mtime_ns"], saved["checked_pos"]
     ) == (
-        stat_result.st_dev, stat_result.st_ino, stat_result.st_size, stat_result.st_mtime_ns, saved["pos"]
+        _file_identity(stat_result.st_dev), _file_identity(stat_result.st_ino),
+        stat_result.st_size, stat_result.st_mtime_ns, saved["pos"]
     )
 
 
@@ -202,9 +209,10 @@ def _sync_file(db, stream, key):
     if not stat.S_ISREG(stat_result.st_mode) or _unchanged(saved, stat_result):
         return 0, 0
 
+    device, inode = _file_identity(stat_result.st_dev), _file_identity(stat_result.st_ino)
     append = (
-        saved is not None and saved["device"] == stat_result.st_dev
-        and saved["inode"] == stat_result.st_ino and saved["pos"] == saved["checked_pos"]
+        saved is not None and saved["device"] == device
+        and saved["inode"] == inode and saved["pos"] == saved["checked_pos"]
         and saved["size"] < end and _signature(stream, saved["pos"]) == saved["signature"]
     )
     pos = saved["pos"] if append else 0
@@ -235,10 +243,10 @@ def _sync_file(db, stream, key):
             else:
                 db.execute("UPDATE messages SET stamp=?, role=?, body=? WHERE id=?", (*message, old_id))
     db.executemany("DELETE FROM messages WHERE id=?", ((i,) for i in previous.values()))
-    db.execute("INSERT OR REPLACE INTO files VALUES (?,?,?)", (key, stat_result.st_ino, pos))
+    db.execute("INSERT OR REPLACE INTO files VALUES (?,?,?)", (key, inode, pos))
     db.execute(
         "INSERT OR REPLACE INTO checkpoints VALUES (?,?,?,?,?,?,?)",
-        (key, stat_result.st_dev, end, stat_result.st_mtime_ns, pos, _signature(stream, pos), subagent),
+        (key, device, end, stat_result.st_mtime_ns, pos, _signature(stream, pos), subagent),
     )
     return 1, added
 

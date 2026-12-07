@@ -10,7 +10,7 @@ import tempfile
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-TAG = "v0.1.0"
+TAG = "v0.1.1"
 RELEASE = f"https://github.com/nnfct/codex-recall/releases/download/{TAG}"
 ASSET = "codex-recall.pyz"
 

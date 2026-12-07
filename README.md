@@ -80,6 +80,6 @@ python3 scripts/build.py
 python3 dist/codex-recall.pyz demo
 ```
 
-The release is a standalone Python zipapp with no third-party runtime dependencies. For an offline install, place both release assets in one directory and run `python3 install.py --from-dir /path/to/assets`. Maintainers can publish from a clean checkout of a pushed version tag with `python3 scripts/release.py v0.1.0`. The release command runs the tests, builds the assets, and downloads them again to verify their bytes.
+The release is a standalone Python zipapp with no third-party runtime dependencies. For an offline install, place both release assets in one directory and run `python3 install.py --from-dir /path/to/assets`. Maintainers can publish from a clean checkout of a pushed version tag with `python3 scripts/release.py v0.1.1`. The release command runs the tests, builds the assets, and downloads them again to verify their bytes.
 
 [Download the latest release](https://github.com/nnfct/codex-recall/releases/latest)
