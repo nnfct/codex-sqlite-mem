@@ -20,6 +20,17 @@ python3 install.py
 
 Windows에서는 마지막 줄을 `py -3 install.py`로 실행합니다. 설치기는 고정된 버전의 GitHub Release에서 실행 파일과 SHA-256 체크섬을 받아 검증합니다. 첫 색인이 끝나면 세션 파일 수, 메시지 수, DB 용량과 자동 수집 방식을 표시합니다. 다음 Codex 세션부터 과거 결정·수정 사항을 찾을 때 사용할 짧은 스킬이 등록됩니다.
 
+## 설치 전 체험
+
+저장소를 받은 폴더에서 `python3 -m codex_recall demo`를 실행하면 개인 기록 없이 검색 결과를 볼 수 있습니다. 아래는 합성 대화 두 건을 SQLite에 넣고 같은 파일을 한 번 더 확인한 실제 출력입니다. 검색으로 찾은 질문과 바로 다음 답변이 같은 세션에서 함께 나옵니다.
+
+```text
+Demo | 2 messages indexed | 0 files reprocessed on repeat | 155 UTF-8 bytes returned
+Session rollout-sample
+*#1 2026-01-01 user What did we decide about offline search?
+#2 2026-01-01 assistant Use SQLite so the notebook works on the train.
+```
+
 ## 실제 사용
 
 `~/.local/bin`이 PATH에 있으면 다음처럼 쓸 수 있습니다. 그 외에는 macOS·Linux에서 `~/.local/bin/codex-recall`, Windows PowerShell에서 `py -3 "$HOME/.local/bin/codex-recall.pyz"`로 호출합니다. 설치된 스킬은 절대 경로를 사용합니다.
