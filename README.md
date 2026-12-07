@@ -10,7 +10,7 @@ A local SQLite session index for Codex. Give your coding agent this repository U
 
 > https://github.com/nnfct/codex-sqlite-mem 이 세션 인덱스를 내 기기에 설치하고, 이전 대화 검색에 쓸 수 있게 해 줘.
 
-![설치 전에는 원본 로그에서 발언을 찾고, 설치 후에는 기존 대화를 로컬 SQLite에 색인해 당시 질문과 답을 함께 조회합니다.](docs/images/session-recall-before-after.webp)
+![codex-sqlite-mem 설치 전후. 원본 로그에서 찾던 질문과 답을 로컬 SQLite에서 조회합니다.](docs/images/session-recall-before-after.webp?brand=codex-sqlite-mem)
 
 직접 설치할 때는 저장소를 받은 뒤 한 번 실행합니다.
 
@@ -21,6 +21,12 @@ python3 install.py
 ```
 
 Windows에서는 마지막 줄을 `py -3 install.py`로 실행합니다. 설치기는 고정된 버전의 GitHub Release에서 실행 파일과 SHA-256 체크섬을 받아 검증합니다. 첫 색인이 끝나면 세션 파일 수, 메시지 수, DB 용량과 자동 수집 방식을 표시합니다. 다음 Codex 세션부터 과거 결정·수정 사항을 찾을 때 사용할 짧은 스킬이 등록됩니다.
+
+## 설치 전후 비교
+
+![codex-sqlite-mem 설치 전후 비교표. 데모 질문 검색은 64토큰에서 18토큰으로, 질문과 답변 조회는 130토큰에서 44토큰으로 줄었습니다.](docs/images/codex-sqlite-mem-comparison.png)
+
+공개 데모의 같은 질문과 답변으로 측정했습니다. 설치 전에는 원본 JSONL에서 `rg -F`로 질문을 찾고 `-C 1`로 답까지 읽었습니다. 설치 후에는 `codex-recall search`와 `context`로 같은 발언을 읽었습니다. 수치는 각 명령이 반환한 텍스트의 UTF-8 바이트와 `o200k_base` 토큰 수입니다.
 
 ## 설치 전 체험
 
