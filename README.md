@@ -1,5 +1,7 @@
 # codex-sqlite-mem
 
+**한국어** · [English guide](README.en.md)
+
 Codex 대화를 내 기기의 SQLite에 색인합니다. 새 세션에서 “지난번에 왜 그렇게 결정했지?”라고 물으면, Codex가 이전 발언을 검색하고 필요한 앞뒤 맥락만 읽을 수 있습니다. 수집과 검색에는 API 키, 모델, 임베딩 서버가 필요 없습니다.
 
 A local SQLite session index for Codex. Give your coding agent this repository URL and ask it to install the index on the machine where you use Codex. The installer verifies the release, indexes your existing sessions, and sets up automatic recall. Python 3.9+ with SQLite is required. The CLI command is `codex-recall`.
