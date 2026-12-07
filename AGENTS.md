@@ -1,4 +1,6 @@
-# Installing codex-recall for a user
+# Installing codex-sqlite-mem for a user
+
+The installed CLI command is `codex-recall`.
 
 When a user gives this repository URL and asks to use its session index, install it on the machine that owns their Codex sessions. From a checkout, run `python3 install.py` (`py -3 install.py` on Windows). This downloads the pinned release, verifies its checksum, indexes local sessions, and installs automatic recall. Rerun the installer to repair the same installation.
 

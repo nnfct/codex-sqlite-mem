@@ -1,22 +1,22 @@
-# codex-recall
+# codex-sqlite-mem
 
 Codex 대화를 내 기기의 SQLite에 색인합니다. 새 세션에서 “지난번에 왜 그렇게 결정했지?”라고 물으면, Codex가 이전 발언을 검색하고 필요한 앞뒤 맥락만 읽을 수 있습니다. 수집과 검색에는 API 키, 모델, 임베딩 서버가 필요 없습니다.
 
-A local SQLite session index for Codex. Give your coding agent this repository URL and ask it to install the index on the machine where you use Codex. The installer verifies the release, indexes your existing sessions, and sets up automatic recall. Python 3.9+ with SQLite is required.
+A local SQLite session index for Codex. Give your coding agent this repository URL and ask it to install the index on the machine where you use Codex. The installer verifies the release, indexes your existing sessions, and sets up automatic recall. Python 3.9+ with SQLite is required. The CLI command is `codex-recall`.
 
 ## 에이전트로 설치
 
 로컬 파일과 터미널을 사용할 수 있는 에이전트에게 그대로 보내세요.
 
-> https://github.com/nnfct/codex-recall 이 세션 인덱스를 내 기기에 설치하고, 이전 대화 검색에 쓸 수 있게 해 줘.
+> https://github.com/nnfct/codex-sqlite-mem 이 세션 인덱스를 내 기기에 설치하고, 이전 대화 검색에 쓸 수 있게 해 줘.
 
 ![설치 전에는 원본 로그에서 발언을 찾고, 설치 후에는 기존 대화를 로컬 SQLite에 색인해 당시 질문과 답을 함께 조회합니다.](docs/images/session-recall-before-after.webp)
 
 직접 설치할 때는 저장소를 받은 뒤 한 번 실행합니다.
 
 ```sh
-git clone https://github.com/nnfct/codex-recall.git
-cd codex-recall
+git clone https://github.com/nnfct/codex-sqlite-mem.git
+cd codex-sqlite-mem
 python3 install.py
 ```
 
@@ -84,4 +84,4 @@ python3 dist/codex-recall.pyz demo
 
 The release is a standalone Python zipapp with no third-party runtime dependencies. For an offline install, place both release assets in one directory and run `python3 install.py --from-dir /path/to/assets`. Maintainers can publish from a clean checkout of a pushed version tag with `python3 scripts/release.py v0.1.1`. The release command runs the tests, builds the assets, and downloads them again to verify their bytes.
 
-[Download the latest release](https://github.com/nnfct/codex-recall/releases/latest)
+[Download the latest release](https://github.com/nnfct/codex-sqlite-mem/releases/latest)
