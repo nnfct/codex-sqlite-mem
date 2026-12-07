@@ -10,6 +10,8 @@ A local SQLite session index for Codex. Give your coding agent this repository U
 
 > https://github.com/nnfct/codex-recall 이 세션 인덱스를 내 기기에 설치하고, 이전 대화 검색에 쓸 수 있게 해 줘.
 
+![설치 전에는 원본 로그에서 발언을 찾고, 설치 후에는 기존 대화를 로컬 SQLite에 색인해 당시 질문과 답을 함께 조회합니다.](docs/images/session-recall-before-after.webp)
+
 직접 설치할 때는 저장소를 받은 뒤 한 번 실행합니다.
 
 ```sh
